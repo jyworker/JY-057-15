@@ -21,12 +21,12 @@ public interface HugRecordMapper {
     int insert(HugRecord record);
 
     /**
-     * 根据成员ID查询拥抱历史
+     * 根据用户ID和成员ID查询拥抱历史
      */
-    List<HugRecord> selectByMemberId(@Param("memberId") String memberId);
+    List<HugRecord> selectByMemberId(@Param("userId") String userId, @Param("memberId") String memberId);
 
     /**
-     * 获取拥抱统计数据
+     * 根据用户ID和成员ID获取拥抱统计数据
      */
-    Map<String, Object> selectStatsByMemberId(@Param("memberId") String memberId);
+    Map<String, Object> selectStatsByMemberId(@Param("userId") String userId, @Param("memberId") String memberId);
 }

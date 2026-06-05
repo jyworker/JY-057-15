@@ -30,23 +30,23 @@
         )
     </insert>
 
-    <!-- 根据成员ID查询拥抱历史 -->
+    <!-- 根据用户ID和成员ID查询拥抱历史 -->
     <select id="selectByMemberId" resultMap="BaseResultMap">
         SELECT <include refid="Base_Column_List"/>
         FROM hm_hug_record
-        WHERE member_id = #{memberId}
+        WHERE user_id = #{userId} AND member_id = #{memberId}
         ORDER BY timestamp DESC
         LIMIT 100
     </select>
 
-    <!-- 获取拥抱统计数据 -->
+    <!-- 根据用户ID和成员ID获取拥抱统计数据 -->
     <select id="selectStatsByMemberId" resultType="java.util.HashMap">
         SELECT 
             COUNT(*) AS totalCount,
             IFNULL(SUM(duration), 0) AS totalDuration,
             MAX(timestamp) AS lastHugTime
         FROM hm_hug_record
-        WHERE member_id = #{memberId}
+        WHERE user_id = #{userId} AND member_id = #{memberId}
     </select>
 
 </mapper>

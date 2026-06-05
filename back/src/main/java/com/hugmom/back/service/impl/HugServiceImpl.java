@@ -89,12 +89,12 @@ public class HugServiceImpl implements HugService {
     }
 
     @Override
-    public List<HugRecord> getHugHistory(String memberId) {
-        return hugRecordMapper.selectByMemberId(memberId);
+    public List<HugRecord> getHugHistory(String userId, String memberId) {
+        return hugRecordMapper.selectByMemberId(userId, memberId);
     }
 
     @Override
-    public Map<String, Object> getHugStats(String memberId) {
-        return hugRecordMapper.selectStatsByMemberId(memberId);
+    public Map<String, Object> getHugStats(String userId, String memberId) {
+        return hugRecordMapper.selectStatsByMemberId(userId, memberId);
     }
 }

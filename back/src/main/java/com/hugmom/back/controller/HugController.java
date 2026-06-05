@@ -45,8 +45,11 @@ public class HugController {
      * 获取拥抱历史记录
      */
     @GetMapping("/history/{memberId}")
-    public Result<List<HugRecord>> getHugHistory(@PathVariable String memberId) {
-        List<HugRecord> history = hugService.getHugHistory(memberId);
+    public Result<List<HugRecord>> getHugHistory(
+            HttpServletRequest request,
+            @PathVariable String memberId) {
+        String userId = (String) request.getAttribute("userId");
+        List<HugRecord> history = hugService.getHugHistory(userId, memberId);
         return Result.success("获取成功", history);
     }
 
@@ -54,8 +57,11 @@ public class HugController {
      * 获取拥抱统计数据
      */
     @GetMapping("/stats/{memberId}")
-    public Result<Map<String, Object>> getHugStats(@PathVariable String memberId) {
-        Map<String, Object> stats = hugService.getHugStats(memberId);
+    public Result<Map<String, Object>> getHugStats(
+            HttpServletRequest request,
+            @PathVariable String memberId) {
+        String userId = (String) request.getAttribute("userId");
+        Map<String, Object> stats = hugService.getHugStats(userId, memberId);
         return Result.success("获取成功", stats);
     }
 }

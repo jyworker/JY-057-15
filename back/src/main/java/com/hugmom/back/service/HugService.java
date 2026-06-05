@@ -20,10 +20,10 @@ public interface HugService {
     /**
      * 获取拥抱历史记录
      */
-    List<HugRecord> getHugHistory(String memberId);
+    List<HugRecord> getHugHistory(String userId, String memberId);
 
     /**
      * 获取拥抱统计数据
      */
-    Map<String, Object> getHugStats(String memberId);
+    Map<String, Object> getHugStats(String userId, String memberId);
 }
